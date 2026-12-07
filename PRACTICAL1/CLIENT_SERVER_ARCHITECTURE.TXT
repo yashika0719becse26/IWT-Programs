@@ -1,0 +1,37 @@
+Experiment No. 1.
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools
+Program: 1. Introduction
+Almost everything we do on the web, from opening a news site to submitting a form, relies on the client–server model. A client asks for something, a server processes the request and sends back an answer, and the two communicate using an agreed set of rules called a protocol. On the web, that protocol is HTTP (HyperText Transfer Protocol). This document explains how client–server architecture works and shows how to watch HTTP requests and responses live using the Developer Tools built into modern browsers such as Chrome, Edge and Firefox.
+2. Client–Server Architecture
+2.1 Definition and main components
+Client–server architecture is a distributed computing model in which work is divided between two kinds of programs. The client initiates communication and requests a service or resource. The server is a program, usually running on a powerful, always-available machine, that waits for requests, processes them and returns a result. One server can serve many clients at the same time. The model has four main components:
+Client: a web browser, mobile app or command-line tool such as curl. It builds requests, sends them and shows the response to the user.
+Server: a web server (for example Nginx or Apache) and often an application server that runs business logic and talks to a database.
+Network: the Internet or a local network that carries the messages, using TCP/IP underneath HTTP.
+Protocol: the rules that define the format of requests and responses. HTTP and its secure form HTTPS are the most common on the web.
+2.2 How a request is served
+When you type a web address and press Enter, the browser first uses DNS to translate the domain name into an IP address. It then opens a TCP connection to the server, with a TLS handshake if the address starts with https. The browser sends an HTTP request, the server processes it, possibly reading from a database, and sends back an HTTP response containing a status code, headers and a body such as an HTML page, JSON data or an image. The browser then renders the result and may send further requests
+for the page’s CSS, JavaScript and images. Figure 1 summarises this flow.
+2.3 Characteristics and tiers
+The model is centralised, since data and logic live on the server, and it is scalable, because servers can be added or replicated behind a load balancer. HTTP itself is stateless: each request is independent, so servers use cookies, tokens or sessions to remember a user between requests. Applications are commonly organised as two-tier systems, where the client talks directly to a database server, or three-tier systems, made of a client, an application server and a database server. Three-tier designs are more secure and easier to maintain because the client never touches the database directly.
+2.4 Advantages and limitations
+Advantages include centralised control and security, easier updates (change the server once and every client benefits), shared resources and a clear separation of responsibilities. Limitations include the server being a single point of failure if it is not replicated, performance bottlenecks when too many clients connect at once, and dependence on network availability.
+3. HTTP Requests and Responses
+An HTTP request has a request line (method, path and version), headers such as Host, User-Agent, Accept and Cookie, and an optional body used with methods such as POST. Common methods are GET (read data), POST (send data), PUT (replace), PATCH (modify) and DELETE (remove). An HTTP response has a status line (version, status code and reason phrase), headers such as Content-Type, Content-Length and Set-Cookie, and a body. A simple exchange looks like this:
+GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Mozilla/5.0
+Accept: text/html 
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8 
+<!doctype html> …
+Status codes are grouped by their first digit, as the table below shows.
+4. Observing HTTP Traffic with Browser Developer Tools
+The Network panel of the browser’s Developer Tools records every request the page makes. The steps below work in Chrome and Edge, and Firefox is almost identical.
+Open a website in the browser, for example https://example.com.
+Press F12 (or Ctrl+Shift+I, or Cmd+Option+I on macOS) to open Developer Tools, then click the Network tab.
+Tick Disable cache so that every resource is fetched fresh, then reload the page with F5 or Ctrl+R.
+Watch the list fill with one row per request. Each row shows the Name, Status, Type, Size and Time, and the waterfall column shows when each request started and how long it took.
+Click any row to open its details. The Headers tab shows the General section (request URL, method, status code), the Request Headers and the Response Headers. The Payload tab shows data sent in a POST request, Preview and Response show the body returned, and Timing breaks the request into stages such as DNS lookup, connection, waiting for the first byte and content download.
+Use the filter buttons (Doc, JS, CSS, Img, Fetch/XHR) to narrow the list and the search box to find a particular request. Figure 2 shows a typical view.
+
