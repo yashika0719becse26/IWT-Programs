@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Grid — ek page ka layout</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      background: #f4f6fb;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      padding-bottom: 2rem;
+    }
+    .demo-block {
+      background: #f8f9fc;
+      border: 2px dashed #b0b8c9;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 500;
+      color: #2a3b5e;
+      transition: 0.2s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .demo-block:hover {
+      background: #e6ecf5;
+      border-color: #6c7a9e;
+    }
+    .hero-box {
+      background: linear-gradient(145deg, #eef2f9, #ffffff);
+      border: 2px solid #b0b8c9;
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .section-title {
+      margin-top: 2rem;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+      color: #1e2b4a;
+      border-left: 6px solid #4d7cff;
+      padding-left: 1rem;
+    }
+    .grid-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5e6f8d;
+      margin-bottom: 0.5rem;
+    }
+    .footer-card {
+      background: #ffffffd9;
+      border-radius: 12px;
+      border: 2px solid #d0d9e8;
+      padding: 1.5rem;
+      height: 100%;
+      transition: 0.2s;
+    }
+    .footer-card:hover {
+      border-color: #4d7cff;
+      box-shadow: 0 4px 12px rgba(77, 124, 255, 0.1);
+    }
+    /* Thoda spacing rows ke beech */
+    .row {
+      margin-bottom: 0;
+    }
+    .mb-custom {
+      margin-bottom: 1.5rem;
+    }
+    /* Nested demo ke liye background */
+    .nested-outer {
+      background: #e9effa;
+    }
+    .nested-inner {
+      background: #d4e0f0;
+    }
+    /* Footer note */
+    .page-note {
+      border-top: 1px solid #d0d9e8;
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      color: #5e6f8d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR (simple) ========== -->
+  <nav class="navbar navbar-light bg-white border-bottom mb-4 py-3">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">
+        <i class="fas fa-th-large me-2" style="color: #4d7cff;"></i>Bootstrap Grid Demo
+      </span>
+      <span class="text-muted d-none d-sm-inline small">
+        <i class="fas fa-mobile-alt me-1"></i>resize karo, sab adjust hoga
+      </span>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTAINER ========== -->
+  <main class="container">
+
+    <!-- ---------- 1. HERO SECTION ---------- -->
+    <div class="row mb-custom">
+      <div class="col-12">
+        <div class="hero-box">
+          <h1 class="display-6 fw-semibold">Bootstrap Grid System — ek page me</h1>
+          <p class="lead mb-0">12-column responsive layout &bull; containers, rows &amp; columns</p>
+          <p class="text-muted mt-2 mb-0 small">
+            <i class="fas fa-check-circle text-success me-1"></i> beginner friendly, resize karke dekho
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 2. THREE EQUAL COLUMNS ---------- -->
+    <h2 class="section-title"><i class="fas fa-arrows-alt-h me-2"></i>1. Equal columns (col-md-4)</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-md-4">
+        <div class="demo-block">
+          <i class="fas fa-cube fa-lg mb-2" style="color:#4d7cff;"></i>
+          <div class="grid-label">col-md-4</div>
+          <p class="mb-0 small">Medium+ pe 3 equal columns.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="demo-block">
+          <i class="fas fa-cube fa-lg mb-2" style="color:#4d7cff;"></i>
+          <div class="grid-label">col-md-4</div>
+          <p class="mb-0 small">Mobile pe stack ho jayega.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="demo-block">
+          <i class="fas fa-cube fa-lg mb-2" style="color:#4d7cff;"></i>
+          <div class="grid-label">col-md-4</div>
+          <p class="mb-0 small">Equal width, same height.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 3. DIFFERENT WIDTHS: 3/6/3 ---------- -->
+    <h2 class="section-title"><i class="fas fa-chart-pie me-2"></i>2. Different widths (3-6-3)</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-md-3">
+        <div class="demo-block">
+          <i class="fas fa-arrows-alt-h me-1"></i> col-md-3
+          <p class="small mb-0 mt-2">sidebar</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="demo-block">
+          <i class="fas fa-expand-alt me-1"></i> col-md-6
+          <p class="small mb-0 mt-2">main content (wider)</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="demo-block">
+          <i class="fas fa-arrows-alt-h me-1"></i> col-md-3
+          <p class="small mb-0 mt-2">right sidebar</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 4. RESPONSIVE: STACK ON MOBILE, 2 COLUMNS ON DESKTOP ---------- -->
+    <h2 class="section-title"><i class="fas fa-mobile-alt me-2"></i>3. Stack on mobile, 2 columns on desktop</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-12 col-md-6">
+        <div class="demo-block">
+          <span class="badge bg-primary mb-2">col-12 col-md-6</span>
+          <p class="mb-0 small">Phone pe full width, desktop pe half.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="demo-block">
+          <span class="badge bg-primary mb-2">col-12 col-md-6</span>
+          <p class="mb-0 small">Same here – articles ke liye perfect.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 5. MIXED: 2/4/6 ---------- -->
+    <h2 class="section-title"><i class="fas fa-th me-2"></i>4. Mixed widths (2-4-6)</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-md-2">
+        <div class="demo-block">
+          <div class="grid-label">col-md-2</div>
+          <span class="small">narrow</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="demo-block">
+          <div class="grid-label">col-md-4</div>
+          <span class="small">medium</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="demo-block">
+          <div class="grid-label">col-md-6</div>
+          <span class="small">wider</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 6. OFFSET / CENTERING ---------- -->
+    <h2 class="section-title"><i class="fas fa-arrows-alt me-2"></i>5. Offset &amp; centering</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-md-6 offset-md-3">
+        <div class="demo-block">
+          <i class="fas fa-arrows-alt-h me-2"></i> col-md-6 offset-md-3
+          <p class="small mb-0 mt-1">Medium+ pe center me, 3 column offset.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 7. NESTED ROWS ---------- -->
+    <h2 class="section-title"><i class="fas fa-sitemap me-2"></i>6. Nested rows</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-md-8">
+        <div class="demo-block nested-outer" style="background: #e9effa; justify-content: flex-start;">
+          <div class="grid-label mb-2">col-md-8 (outer)</div>
+          <p class="small text-start mb-2">Andar nested row:</p>
+          <!-- nested row -->
+          <div class="row g-2 w-100">
+            <div class="col-6">
+              <div class="demo-block nested-inner" style="background: #d4e0f0; padding: 0.75rem;">
+                <i class="fas fa-cube me-1"></i> col-6 (inner)
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="demo-block nested-inner" style="background: #d4e0f0; padding: 0.75rem;">
+                <i class="fas fa-cube me-1"></i> col-6 (inner)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="demo-block">
+          <div class="grid-label">col-md-4</div>
+          <p class="small mb-0">Side column, no nested grid.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 8. CARD ROW (col-6 col-lg-3) ---------- -->
+    <h2 class="section-title"><i class="fas fa-columns me-2"></i>7. Card row (col-6 col-lg-3)</h2>
+    <div class="row g-3 mb-custom">
+      <div class="col-6 col-lg-3">
+        <div class="footer-card text-center">
+          <i class="fas fa-star fa-2x mb-2" style="color:#f1c40f;"></i>
+          <h6 class="fw-bold">Card 1</h6>
+          <p class="small text-muted mb-0">col-6 col-lg-3</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="footer-card text-center">
+          <i class="fas fa-heart fa-2x mb-2" style="color:#e74c3c;"></i>
+          <h6 class="fw-bold">Card 2</h6>
+          <p class="small text-muted mb-0">col-6 col-lg-3</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="footer-card text-center">
+          <i class="fas fa-check-circle fa-2x mb-2" style="color:#2ecc71;"></i>
+          <h6 class="fw-bold">Card 3</h6>
+          <p class="small text-muted mb-0">col-6 col-lg-3</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="footer-card text-center">
+          <i class="fas fa-gem fa-2x mb-2" style="color:#9b59b6;"></i>
+          <h6 class="fw-bold">Card 4</h6>
+          <p class="small text-muted mb-0">col-6 col-lg-3</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 9. FINAL NOTE ---------- -->
+    <div class="page-note text-center">
+      <i class="fas fa-check-circle me-1" style="color:#2ecc71;"></i>
+      Bootstrap 5 grid — sab kuch ek page me. Browser resize karke dekho!
+    </div>
+
+  </main>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
