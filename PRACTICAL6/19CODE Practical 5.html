@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chitkara University Student Registration</title>
+</head>
+<body>
+    <center>
+        <h1>CHITKARA UNIVERSITY</h1>
+        <h2>Online Student Registration Form</h2>
+        <p>Rajpura, Punjab, India</p>
+        <hr>
+    </center>
+    <form action="#" method="post">
+        <h2>Personal Information</h2>
+        <br>
+        Full Name:
+        <input type="text" name="fullname" required>
+        Date of Birth:
+        <input type="date" name="dob" required>
+        <br><br>
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        Category:
+        <select name="category">
+            <option>General</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>OBC</option>
+        </select>
+        <br><br>
+        Email:
+        <input type="email" name="email" required>
+        Mobile:
+        <input type="tel" name="mobile" pattern="[0-9]{10}"
+               maxlength="10" required>
+        <br><br>
+        Address:
+        <input type="text" name="address" size="45" required>
+        <br><br>
+        City:
+        <input type="text" name="city">
+        State:
+        <input type="text" name="state">
+        PIN Code:
+        <input type="text" name="pincode" maxlength="6">
+        <br><br>
+        <hr>
+        <h2>Academic Information</h2>
+        <br>
+        Applying For:
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>B.Tech CSE</option>
+            <option>B.Tech IT</option>
+            <option>BBA</option>
+            <option>BCA</option>
+            <option>MBA</option>
+            <option>MCA</option>
+            <option>B.Pharmacy</option>
+        </select>
+        Admission Type:
+        <select name="admission">
+            <option>Regular</option>
+            <option>Lateral Entry</option>
+        </select>
+        <br><br>
+        Last Qualification:
+        <select name="qualification">
+            <option>10th</option>
+            <option>12th</option>
+            <option>Diploma</option>
+            <option>Graduation</option>
+        </select>
+        Passing Year:
+        <input type="number" name="year" min="2000" max="2035">
+        Percentage:
+        <input type="number" name="percentage"
+               min="0" max="100" step="0.01">
+        <br><br>
+        Upload Photograph:
+        <input type="file" name="photo" accept="image/*">
+        <hr>
+        <h2>Login Information</h2>
+        <br>
+        Username:
+        <input type="text" name="username" required>
+        Password:
+        <input type="password" name="password"
+               minlength="8" required>
+        <br><br>
+        <input type="checkbox" name="declaration" required>
+        I declare that all information provided is correct.
+        <br><br>
+        <center>
+            <input type="submit" value="Submit Registration">
+            <input type="reset" value="Clear Form">
+        </center>
+    </form>
+    <hr>
+    <center>
+        <p>Chitkara University | Student Registration Portal</p>
+    </center>
+</body>
+</html>
