@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Chitkara University Course Portal</title>
+</head>
+
+<body>
+<header id="top">
+    <h1>CHITKARA UNIVERSITY</h1>
+    <h2>College Course Information Portal</h2>
+    <p><strong>Learn Today, Lead Tomorrow!</strong></p>
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a> |
+        <a href="#courses">Courses</a> |
+        <a href="#about">About Us</a> |
+        <a href="#admission">Admission</a> 
+    </nav>
+    <hr>
+    <section id="home">
+        <h2>Welcome to Our College Portal</h2>
+        <p>
+            Welcome to our educational portal, inspired by Chitkara University.
+            This webpage provides information about popular technology courses,
+            admission enquiries and opportunities for students to develop
+            technical knowledge and professional skills.
+        </p>
+        <figure>
+            <img src="campusx.jpg"
+                 alt="University campus representing a higher education environment"
+                 width="350" height="130/">
+            <figcaption>Education, innovation and excellence.</figcaption>
+        </figure>
+    </section>
+    <section id="courses">
+        <h2>Our Popular Courses</h2>
+        <article>
+            <h3>1. Computer Science Engineering</h3>
+            <p>
+                Computer Science Engineering introduces students to programming,
+                algorithms, data structures, databases, operating systems,
+                computer networks and software development.
+            </p>
+            <p><strong>Duration:</strong> 4 years</p>
+            <p><strong>Career Opportunities:</strong> Software Developer,
+               Programmer and Systems Engineer.</p>
+        </article>
+        <article>
+            <h3>2. Web Development</h3>
+            <p>
+                Students learn HTML5, CSS, JavaScript, web page structure,
+                accessible forms, hyperlinks and website development.
+            </p>
+            <p><strong>Career Opportunities:</strong> Web Developer
+               and Frontend Developer.</p>
+        </article>
+        <article>
+            <h3>3. Data Science</h3>
+            <p>
+                This field introduces Python programming, statistics,
+                data analysis and machine learning concepts.
+            </p>
+            <p><strong>Career Opportunities:</strong> Data Analyst
+               and Junior Data Scientist.</p>
+        </article>
+        <article>
+            <br><h3>4. Cyber Security</h3>
+            <p>
+                Students explore computer security, network protection,
+                information security and safe computing practices.
+            </p>
+            <p><strong>Career Opportunities:</strong> Security Analyst
+               and Network Security Associate.</p>
+        </article>
+        <p>
+            For official course information, visit
+            <a href="https://www.chitkara.edu.in/"
+               target="_blank" rel="noopener noreferrer">
+                Chitkara University's official website
+            </a>.
+        </p>
+    </section>
+    <section id="about">
+        <h2>About Our Portal</h2>
+        <p>
+            The purpose of this portal is to help students explore
+            technology courses and understand the importance of higher
+            education, practical learning and career preparation.
+        </p>
+        <h3>Benefits of Technical Education</h3>
+        <ul>
+            <li>Develop programming and problem-solving skills.</li>
+            <li>Understand modern computing technologies.</li>
+            <li>Gain knowledge through practical projects.</li>
+            <li>Prepare for future professional opportunities.</li>
+        </ul>
+    </section>
+    <section id="admission">
+        <h2>Online Admission Enquiry Form</h2>
+        <p>Enter your details to complete this sample enquiry form.</p>
+        <form action="#" method="get">
+            <fieldset>
+                <legend>Student Information</legend>
+                <p>
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" name="fullname"
+                           minlength="3" maxlength="60"
+                           autocomplete="name" required>
+                </p>
+                <p>
+                     <label for="email">Email Address:</label>
+                  <input type="email" id="email" name="email"
+                           autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="phone">Mobile Number:</label>
+                    <input type="tel" id="phone" name="phone"
+                           pattern="[6-9][0-9]{9}"
+                           title="Enter a valid 10-digit Indian mobile number"
+                           required>
+                </p>
+                <p>
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob" name="dob" required>
+                </p>
+                <p>
+                    <label for="course">Select Course:</label>
+                    <select id="course" name="course" required>
+                        <option value="">Choose a course</option>
+                        <option value="cse">Computer Science Engineering</option>
+                        <option value="web">Web Development</option>
+                        <option value="data">Data Science</option>
+                        <option value="cyber">Cyber Security</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="qualification">Qualification:</label>
+                    <select id="qualification" name="qualification" required>
+                        <option value="">Choose qualification</option>
+                        <option value="12th">12th Pass</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="graduate">Graduate</option>
+                    </select>
+                </p>
+                <p>
+                    <input type="checkbox" id="declaration"
+                           name="declaration" required>
+                    <label for="declaration">
+                        I confirm that the information provided is correct.
+                    </label>
+                </p>
+                <button type="submit">Submit Enquiry</button>
+                <button type="reset">Clear Form</button>
+            </fieldset>
+        </form>
+    </section>
+</main>
+</body>
+</html>
