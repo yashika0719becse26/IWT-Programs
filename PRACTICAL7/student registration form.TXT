@@ -1,0 +1,2 @@
+Experiment No. 7.
+Aim: Enhance the student registration form by implementing HTMLS validation using required, pattem, min, max, minlength, maxlength, email, and other appropriate attributes.
