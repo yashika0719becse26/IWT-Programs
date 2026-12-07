@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chitkara University Student Portal</title>
+</head>
+<body>
+
+  <h1>Chitkara University</h1>
+  <p>Student: <b>Yashika</b> | B.E. Computer Science (CSE) | Semester 1</p>
+  <hr>
+
+  <h2>Home</h2>
+  <p>Welcome, Yashika! You have 2 assignments due this week.</p>
+
+  <table border="1" cellpadding="8">
+    <tr><th>Attendance</th><th>Courses</th><th>Assignments due</th><th>Fees due</th></tr>
+    <tr><td>91%</td><td>6</td><td>2</td><td>Rs. 12,500</td></tr>
+  </table>
+
+  <h3>Today’s classes</h3>
+  <ul>
+    <li><b>9:00 AM</b> – Programming in C (Lab 2)</li>
+    <li><b>11:00 AM</b> – Engg. Maths (Room B-204)</li>
+    <li><b>1:30 PM</b> – Engineering Physics (Room A-110)</li>
+    <li><b>3:30 PM</b> – Communication Skills (Hall 1)</li>
+  </ul>
+
+  <h3>Announcements</h3>
+  <ul>
+    <li>Exams start on 2 November.</li>
+    <li>Tech fest registration closes on 28 October.</li>
+    <li>Library is closed this Sunday.</li>
+    <li>Fees must be paid by 31 October.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Forms</h2>
+
+  <h3>Request a document</h3>
+  <form>
+    <p>
+      <label for="roll">Roll number:</label><br>
+      <input id="roll" type="text" placeholder="e.g. 2510991234" required>
+    </p>
+    <p>
+      <label for="doc">Document type:</label><br>
+      <select id="doc" required>
+        <option value="">Choose one</option>
+        <option>Bonafide certificate</option>
+        <option>Fee receipt</option>
+        <option>Transcript</option>
+      </select>
+    </p>
+    <p>
+      <label for="email">Email:</label><br>
+      <input id="email" type="email" placeholder="name@example.com" required>
+    </p>
+    <button type="submit">Send request</button>
+    <button type="reset">Clear</button>
+  </form>
+
+  <h3>Contact support</h3>
+  <form>
+    <p>
+      <label for="topic">Topic:</label><br>
+      <select id="topic" required>
+        <option value="">Choose one</option>
+        <option>Timetable</option>
+        <option>Fees</option>
+        <option>Hostel</option>
+      </select>
+    </p>
+    <p>
+      <label for="msg">Your message:</label><br>
+      <textarea id="msg" rows="4" cols="40" minlength="10" required></textarea>
+    </p>
+    <button type="submit">Send message</button>
+    <button type="reset">Clear</button>
+  </form>
+
+  <hr>
+  <p>Need help? Visit the student help desk or write to help@chitkara.edu.in</p>
+
+</body>
+</html>
