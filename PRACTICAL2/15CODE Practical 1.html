@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- charset=UTF-8 makes sure all characters display correctly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport makes the page fit properly on mobile screens -->
+    <meta name="author" content="Yashika">
+    <meta name="description" content="Personal profile webpage of Yashika, a B.Tech CSE student.">
+    <title>Personal Profile - Yashika</title>
+
+    <style>
+        /* Basic styling so the whole profile fits neatly on ONE page */
+        @page { size: A4; margin: 12mm; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+            line-height: 1.4;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 10px 18px;
+            color: #111;
+        }
+        h1 { text-align: center; margin: 4px 0 6px; font-size: 30px; }
+        h2 { margin: 12px 0 4px; font-size: 21px; border-bottom: 1px solid #999; }
+        h3 { margin: 6px 0 2px; font-size: 16px; }
+        p  { margin: 4px 0; text-align: justify; }
+        ul { margin: 4px 0; padding-left: 22px; }
+        nav { text-align: center; font-size: 14px; }
+        .photo { float: right; width: 175px; height: 175px; margin: 4px 0 8px 16px; border: 3px solid #000; }
+        .two-col { display: flex; gap: 24px; }
+        .two-col > div { flex: 1; }
+        footer { text-align: center; margin-top: 8px; font-size: 14px; }
+        a { color: #0b4fb3; }
+        @media print { body { font-size: 13.5px; line-height: 1.35; padding: 0; } .photo { width: 150px; height: 150px; } }
+    </style>
+</head>
+<body id="top">
+    <header>
+        <h1>Welcome to My Personal Profile!</h1>
+        <nav>
+            <a href="#about">About Me</a> |
+            <a href="#education">Education</a> |
+            <a href="#skills">Skills</a> |
+            <a href="#goal">Career Goal</a> |
+            <a href="#hobbies">Hobbies</a> |
+            <a href="#contact">Contact</a> |
+            <a href="#links">Useful Links</a>
+        </nav>
+        <hr>
+    </header>
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <!-- <img> inserts a picture: src = file name, alt = text shown if the image cannot load -->
+            <img class="photo" src="yashika.jpg" alt="Profile photo of Yashika">
+            <p>
+                Hello! My name is <strong>Yashika</strong>. I am currently pursuing a
+                <b>B.Tech in Computer Science and Engineering (CSE)</b> at
+                <a href="https://www.chitkara.edu.in/" target="_blank" rel="noopener">Chitkara University</a>.
+                I am <em>passionate</em> about technology, programming, and web development.
+                I enjoy learning new concepts and improving my technical skills every day, and I believe
+                that consistent practice and curiosity are the keys to becoming a good engineer.
+            </p>
+        </section>
+        <section id="education">
+            <h2>Education</h2>
+            <p>
+                I am a <u>dedicated student</u> with a strong interest in software development,
+                database management, data structures, algorithms, cloud computing, and
+                artificial intelligence. My studies help me build knowledge and prepare for a
+                successful career in the IT industry.
+            </p>
+        </section>
+        <section id="skills">
+            <h2>Skills and Interests</h2>
+            <p>
+                My interests include <mark>coding</mark>, <mark>web designing</mark>,
+                <mark>problem solving</mark>, learning programming languages, and working on
+                innovative projects.
+            </p>
+            <div class="two-col">
+                <div>
+                    <h3>Technical Interests</h3>
+                    <ul>
+                        <li>Software development</li>
+                        <li>Database management</li>
+                        <li>Data structures and algorithms</li>
+                        <li>Cloud computing and artificial intelligence</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Personal Strengths</h3>
+                    <ul>
+                        <li>Coding and problem solving</li>
+                        <li>Web designing</li>
+                        <li>Learning programming languages</li>
+                        <li>Working on innovative projects</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="goal">
+            <h2>Career Goal</h2>
+            <p>
+                My goal is to become a successful <strong><em>Software Engineer</em></strong> and
+                contribute to the development of advanced technologies that make life easier and
+                more productive for people.
+            </p>
+        </section>
+        <section id="hobbies">
+            <h2>Hobbies</h2>
+            <p>
+                In my free time, I enjoy reading technology blogs, listening to music, learning new
+                software tools, participating in coding challenges, and exploring new trends in
+                computer science.
+            </p>
+        </section>
+        <section id="formatting">
+            <h2>HTML Text Formatting Examples</h2>
+            <p>
+                <b>Bold</b>, <i>italic</i>, <u>underlined</u>, <mark>highlighted</mark>,
+                <small>small text</small>, <del>deleted text</del>, <ins>inserted text</ins>,
+                subscript (H<sub>2</sub>O) and superscript (x<sup>2</sup> + y<sup>2</sup>).
+                <br>
+                <code>&lt;p&gt;Hello, World!&lt;/p&gt;</code> is how a paragraph is written in HTML.
+            </p>
+        </section>
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <p>
+                <strong>Name:</strong> Yashika<br>
+                <strong>Course:</strong> B.Tech CSE<br>
+                <strong>University:</strong> Chitkara University<br>
+                <strong>Occupation:</strong> Student<br>
+                <strong>Interest:</strong> Programming and Technology
+            </p>
+        </section>
+        <section id="links">
+            <h2>Useful Links</h2>
+            <p>
+                <a href="https://www.chitkara.edu.in/" target="_blank" rel="noopener">Chitkara University</a> |
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML Guide</a> |
+                <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML Tutorial</a> |
+                <a href="#top">Back to top &uarr;</a>
+            </p>
+        </section>
+    </main>
+    <footer>
+        <hr>
+        <p style="text-align:center;"><em>Thank you for visiting my personal profile webpage!</em></p>
+        <small>&copy; Yashika | B.Tech CSE</small>
+    </footer>
+</body>
+
+</html>
