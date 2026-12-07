@@ -1,0 +1,199 @@
+/* ============================================================
+   TechSpark 2025 — Custom Styles (style3.css)
+   Built on top of Bootstrap 5
+   ============================================================ */
+
+/* ---------- Base ---------- */
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1e2b4a;
+  background-color: #f7f9fc;
+  scroll-behavior: smooth;
+}
+
+/* Visible focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 3px solid #ffb400;
+  outline-offset: 2px;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #14203b;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  z-index: 1055;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #ffb400;
+}
+
+/* ---------- Brand badge in navbar ---------- */
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2c5fca, #6b3fcf);
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Navbar link active state */
+.navbar .nav-link.active {
+  color: #2c5fca !important;
+  font-weight: 600;
+}
+.navbar .nav-link:hover {
+  color: #1a4bb5 !important;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #14203b 0%, #2c5fca 100%);
+  overflow: hidden;
+}
+.hero-inner {
+  padding-block: 5rem 4.5rem;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- Section titles ---------- */
+.section-title {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: #14203b;
+  border-left: 5px solid #2c5fca;
+  padding-left: 0.9rem;
+}
+
+/* ---------- Event cards ---------- */
+.event-card {
+  border-radius: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(20, 32, 59, 0.12) !important;
+}
+.event-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  border-radius: 50px;
+}
+.event-badge.tech { background: #e8f0fe; color: #2c5fca; }
+.event-badge.robot { background: #e6f9f0; color: #1e9e6a; }
+.event-badge.culture { background: #fff4e5; color: #c47a00; }
+
+.event-meta {
+  border-top: 1px solid #edf1f8;
+  padding-top: 0.85rem;
+  color: #5a6b8a;
+}
+
+/* ---------- Speaker cards ---------- */
+.speaker-card {
+  border-radius: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.speaker-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(20, 32, 59, 0.1) !important;
+}
+.speaker-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e8f0fe;
+  color: #2c5fca;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Schedule table ---------- */
+.schedule-table thead th {
+  background: #14203b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border: none;
+  padding: 0.9rem 1rem;
+}
+.schedule-table td {
+  padding: 0.9rem 1rem;
+  color: #3a4a66;
+  border-color: #edf1f8;
+}
+
+/* ---------- Form ---------- */
+.form-control,
+.form-select {
+  border: 1.5px solid #d4dded;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #2c5fca;
+  box-shadow: 0 0 0 3px rgba(44, 95, 202, 0.18);
+}
+.btn-primary {
+  background: #2c5fca;
+  border-color: #2c5fca;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #1a4bb5;
+  border-color: #1a4bb5;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #14203b;
+  color: #d0d9ea;
+}
+.site-footer a {
+  color: #ffffff;
+}
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #a8c0f5;
+}
+
+/* ---------- Reduced motion (accessibility) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
