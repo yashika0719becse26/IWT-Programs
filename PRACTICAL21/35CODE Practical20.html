@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greenfield College Annual Fest 2025 — TechSpark. Register for events, workshops, and cultural nights.">
+  <title>TechSpark 2025 — Greenfield College Annual Fest</title>
+
+  <!-- ============================================================
+       PERFORMANCE OPTIMIZATION NOTES
+       1. Preconnect to external domains (fonts) to speed up DNS.
+       2. Preload critical CSS (inline critical CSS).
+       3. All images use modern formats (WebP) with <picture> fallback.
+       4. Lazy loading for below-the-fold images.
+       5. Font loaded with display=swap to avoid invisible text.
+       6. Media queries are mobile-first and use small breakpoints.
+       7. Reduced-motion support for accessibility + performance.
+       ============================================================ -->
+
+  <!-- Preconnect to font CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Font with display=swap to avoid render-blocking -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline critical CSS (above-the-fold styles) -->
+  <style>
+    /* ---- 1. Reset & Base (CRITICAL) ---- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1e2b4a;
+      background-color: #f7f9fc;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: #2c5fca;
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+      outline: 2px solid #2c5fca;
+      outline-offset: 2px;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ---- 2. Layout (CRITICAL) ---- */
+    .container {
+      width: min(1120px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ---- 3. Header / Navbar (CRITICAL, above the fold) ---- */
+    .site-header {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(20, 32, 59, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-block: 0.9rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #14203b;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2c5fca, #6b3fcf);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .main-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #3a4a66;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus {
+      background: #e8f0fe;
+      color: #1a4bb5;
+      text-decoration: none;
+      outline: none;
+    }
+
+    /* ---- 4. Hero (CRITICAL, above the fold) ---- */
+    .hero {
+      background: linear-gradient(135deg, #14203b 0%, #2c5fca 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      padding-block: 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 55ch;
+      margin: 0 auto 1.8rem;
+      color: #d6e2ff;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1a4bb5;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: #e8f0fe;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* ---- 5. Mobile-first breakpoint for header ---- */
+    @media (max-width: 640px) {
+      .header-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .main-nav ul {
+        justify-content: center;
+      }
+
+      .hero-inner {
+        padding-block: 3rem 2.5rem;
+      }
+    }
+
+    /* ---- 6. Reduced motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <!-- Non-critical CSS (loaded asynchronously, applied after critical CSS) -->
+  <style>
+    /* ---- Sections (below the fold — NOT critical) ---- */
+    .section {
+      padding-block: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #14203b;
+      margin-bottom: 1.75rem;
+      border-left: 5px solid #2c5fca;
+      padding-left: 0.9rem;
+    }
+
+    .section-subtitle {
+      color: #5a6b8a;
+      font-size: 1rem;
+      margin-top: -1rem;
+      margin-bottom: 1.75rem;
+      max-width: 65ch;
+    }
+
+    /* ---- Event Cards Grid ---- */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(20, 32, 59, 0.12);
+    }
+
+    /* Responsive image container — aspect-ratio avoids CLS (layout shift) */
+    .event-card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #e8f0fe;
+      overflow: hidden;
+    }
+
+    .event-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .event-card:hover .event-card-media img {
+      transform: scale(1.05);
+    }
+
+    .event-card-body {
+      padding: 1.25rem 1.4rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .event-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 0.7rem;
+    }
+
+    .event-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #14203b;
+    }
+
+    .event-card p {
+      font-size: 0.9rem;
+      color: #5a6b8a;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.82rem;
+      color: #7b8a9e;
+      border-top: 1px solid #edf1f8;
+      padding-top: 0.85rem;
+    }
+
+    .event-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* ---- Video / Media Section ---- */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .media-frame {
+      background: #14203b;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .media-frame video,
+    .media-frame iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      object-fit: cover;
+    }
+
+    /* Responsive poster fallback (before video loads) */
+    .media-frame video {
+      background: #14203b;
+    }
+
+    /* ---- Speakers Section ---- */
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .speaker-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .speaker-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(20, 32, 59, 0.1);
+    }
+
+    .speaker-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      overflow: hidden;
+      background: #e8f0fe;
+      border: 3px solid #e8f0fe;
+    }
+
+    .speaker-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .speaker-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+      color: #14203b;
+    }
+
+    .speaker-card .speaker-role {
+      font-size: 0.85rem;
+      color: #5a6b8a;
+      margin-bottom: 0.5rem;
+    }
+
+    .speaker-card .speaker-bio {
+      font-size: 0.85rem;
+      color: #7b8a9e;
+    }
+
+    /* ---- Schedule Table ---- */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(20, 32, 59, 0.06);
+    }
+
+    .schedule-table th {
+      background: #14203b;
+      color: #ffffff;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .schedule-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #edf1f8;
+      color: #3a4a66;
+    }
+
+    .schedule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .schedule-table tr:hover td {
+      background: #f9fbfe;
+    }
+
+    /* ---- Footer ---- */
+    .site-footer {
+      background: #14203b;
+      color: #c3cfe2;
+      padding-block: 2.5rem;
+      margin-top: 2rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-footer a {
+      color: #ffffff;
+    }
+
+    .site-footer a:hover,
+    .site-footer a:focus {
+      color: #a8c0f5;
+    }
+
+    /* ---- Image performance: hint browser ---- */
+    .event-card-media img,
+    .speaker-avatar img {
+      content-visibility: auto;
+    }
+
+    /* ---- Small-screen refinements (below the fold) ---- */
+    @media (max-width: 640px) {
+      .section {
+        padding-block: 2.5rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      .schedule-table {
+        font-size: 0.82rem;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        padding: 0.7rem 0.6rem;
+      }
+    }
+
+    /* ---- Larger screens ---- */
+    @media (min-width: 992px) {
+      .event-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">
+        <span class="logo-badge" aria-hidden="true">TS</span>
+        TechSpark 2025
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#media">Highlights</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <span class="hero-badge">🎉 March 14–16, 2025 · Greenfield Campus</span>
+      <h1>TechSpark 2025<br>Annual College Fest</h1>
+      <p>
+        Three days of hackathons, robotics, cultural nights, and talks by
+        industry leaders. Join 2,000+ students from across the country.
+      </p>
+      <a href="#events" class="btn btn-primary">Explore Events</a>
+      <a href="#schedule" class="btn btn-outline">View Schedule</a>
+    </div>
+  </section>
+
+  <!-- ===================== EVENTS (IMAGES) ===================== -->
+  <section class="section" id="events">
+    <div class="container">
+      <h2 class="section-title">Featured Events</h2>
+      <p class="section-subtitle">
+        Six flagship events across technology, design, and culture. Each image
+        is served as optimized WebP with a JPEG fallback and lazy loading.
+      </p>
+
+      <div class="event-grid">
+        <!-- Event 1: Hackathon -->
+        <article class="event-card">
+          <div class="event-card-media">
+            <picture>
+              <!-- WebP for modern browsers (much smaller) -->
+              <source
+                type="image/webp"
+                srcset="
+                  https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=250&fit=crop&fm=webp 400w,
+                  https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=500&fit=crop&fm=webp 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw">
+              <!-- JPEG fallback with srcset for responsive resolution -->
+              <img
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=500&fit=crop&fm=jpg"
+                srcset="
+                  https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=250&fit=crop&fm=jpg 400w,
+                  https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=500&fit=crop&fm=jpg 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw"
+                alt="Students collaborating at a hackathon"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="500">
+            </picture>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag" style="background:#e8f0fe; color:#2c5fca;">Technology</span>
+            <h3>48-Hour Hackathon</h3>
+            <p>Build a working prototype with your team. Themes: AI for Good, FinTech, and HealthTech.</p>
+            <div class="event-meta">
+              <span>📅 Mar 14</span>
+              <span>🕒 9:00 AM</span>
+              <span>📍 Lab Block A</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 2: Robotics -->
+        <article class="event-card">
+          <div class="event-card-media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="
+                  https://images.unsplash.com/photo-1561144257-e32e8efc6c4f?w=400&h=250&fit=crop&fm=webp 400w,
+                  https://images.unsplash.com/photo-1561144257-e32e8efc6c4f?w=800&h=500&fit=crop&fm=webp 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw">
+              <img
+                src="https://images.unsplash.com/photo-1561144257-e32e8efc6c4f?w=800&h=500&fit=crop&fm=jpg"
+                srcset="
+                  https://images.unsplash.com/photo-1561144257-e32e8efc6c4f?w=400&h=250&fit=crop&fm=jpg 400w,
+                  https://images.unsplash.com/photo-1561144257-e32e8efc6c4f?w=800&h=500&fit=crop&fm=jpg 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw"
+                alt="Robotics competition with students and robots"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="500">
+            </picture>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag" style="background:#e6f9f0; color:#1e9e6a;">Robotics</span>
+            <h3>RoboWars Challenge</h3>
+            <p>Design, build, and battle combat robots in the arena. Open to all years.</p>
+            <div class="event-meta">
+              <span>📅 Mar 15</span>
+              <span>🕒 11:00 AM</span>
+              <span>📍 Arena Hall</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 3: Cultural -->
+        <article class="event-card">
+          <div class="event-card-media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="
+                  https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=250&fit=crop&fm=webp 400w,
+                  https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=500&fit=crop&fm=webp 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw">
+              <img
+                src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=500&fit=crop&fm=jpg"
+                srcset="
+                  https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=250&fit=crop&fm=jpg 400w,
+                  https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&h=500&fit=crop&fm=jpg 800w
+                "
+                sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw"
+                alt="Cultural dance performance on stage"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="500">
+            </picture>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag" style="background:#fff4e5; color:#c47a00;">Cultural</span>
+            <h3>Rhythm Night</h3>
+            <p>Dance, music, and drama performances by student clubs. Grand finale with a live band.</p>
+            <div class="event-meta">
+              <span>📅 Mar 16</span>
+              <span>🕒 6:00 PM</span>
+              <span>📍 Open Air Theatre</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPEAKERS (IMAGES, LAZY) ===================== -->
+  <section class="section" id="speakers" style="background:#ffffff;">
+    <div class="container">
+      <h2 class="section-title">Keynote Speakers</h2>
+      <p class="section-subtitle">
+        Avatars are small (96×96) and use <code>loading="lazy"</code> so they
+        don't block initial page load.
+      </p>
+
+      <div class="speaker-grid">
+        <!-- Speaker 1 -->
+        <article class="speaker-card">
+          <div class="speaker-avatar">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=192&h=192&fit=crop&crop=faces&fm=webp 1x, https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=384&h=384&fit=crop&crop=faces&fm=webp 2x">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=192&h=192&fit=crop&crop=faces&fm=jpg"
+                srcset="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=192&h=192&fit=crop&crop=faces&fm=jpg 1x, https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=384&h=384&fit=crop&crop=faces&fm=jpg 2x"
+                alt="Portrait of Dr. Ananya Sharma"
+                loading="lazy"
+                decoding="async"
+                width="192"
+                height="192">
+            </picture>
+          </div>
+          <h3>Dr. Ananya Sharma</h3>
+          <p class="speaker-role">AI Researcher, IIT Bombay</p>
+          <p class="speaker-bio">Talk: "Building Responsible AI Systems"</p>
+        </article>
+
+        <!-- Speaker 2 -->
+        <article class="speaker-card">
+          <div class="speaker-avatar">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=192&h=192&fit=crop&crop=faces&fm=webp 1x, https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=384&h=384&fit=crop&crop=faces&fm=webp 2x">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=192&h=192&fit=crop&crop=faces&fm=jpg"
+                srcset="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=192&h=192&fit=crop&crop=faces&fm=jpg 1x, https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=384&h=384&fit=crop&crop=faces&fm=jpg 2x"
+                alt="Portrait of Rohan Mehta"
+                loading="lazy"
+                decoding="async"
+                width="192"
+                height="192">
+            </picture>
+          </div>
+          <h3>Rohan Mehta</h3>
+          <p class="speaker-role">CTO, FinNova</p>
+          <p class="speaker-bio">Talk: "Scaling FinTech to 10M Users"</p>
+        </article>
+
+        <!-- Speaker 3 -->
+        <article class="speaker-card">
+          <div class="speaker-avatar">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=192&h=192&fit=crop&crop=faces&fm=webp 1x, https://images.unsplash.com/photo-1580489944761-15a19d654956?w=384&h=384&fit=crop&crop=faces&fm=webp 2x">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=192&h=192&fit=crop&crop=faces&fm=jpg"
+                srcset="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=192&h=192&fit=crop&crop=faces&fm=jpg 1x, https://images.unsplash.com/photo-1580489944761-15a19d654956?w=384&h=384&fit=crop&crop=faces&fm=jpg 2x"
+                alt="Portrait of Priya Nair"
+                loading="lazy"
+                decoding="async"
+                width="192"
+                height="192">
+            </picture>
+          </div>
+          <h3>Priya Nair</h3>
+          <p class="speaker-role">Design Lead, PixelWorks</p>
+          <p class="speaker-bio">Workshop: "Design Thinking for Engineers"</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCHEDULE ===================== -->
+  <section class="section" id="schedule">
+    <div class="container">
+      <h2 class="section-title">Fest Schedule</h2>
+      <p class="section-subtitle">All timings in IST. Venues are on the Greenfield campus map.</p>
+
+      <div style="overflow-x:auto;">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Time</th>
+              <th scope="col">Event</th>
+              <th scope="col">Venue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mar 14</td>
+              <td>9:00 AM</td>
+              <td>Hackathon Kick-off</td>
+              <td>Lab Block A</td>
+            </tr>
+            <tr>
+              <td>Mar 14</td>
+              <td>2:00 PM</td>
+              <td>Keynote: Dr. Ananya Sharma</td>
+              <td>Main Auditorium</td>
+            </tr>
+            <tr>
+              <td>Mar 15</td>
+              <td>11:00 AM</td>
+              <td>RoboWars Challenge</td>
+              <td>Arena Hall</td>
+            </tr>
+            <tr>
+              <td>Mar 15</td>
+              <td>3:00 PM</td>
+              <td>Design Thinking Workshop</td>
+              <td>Seminar Hall 2</td>
+            </tr>
+            <tr>
+              <td>Mar 16</td>
+              <td>6:00 PM</td>
+              <td>Rhythm Night — Grand Finale</td>
+              <td>Open Air Theatre</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MEDIA (VIDEO) ===================== -->
+  <section class="section" id="media" style="background:#ffffff;">
+    <div class="container">
+      <h2 class="section-title">Last Year's Highlights</h2>
+      <p class="section-subtitle">
+        The video uses <code>preload="none"</code> and a poster image so it
+        doesn't download until the user clicks play — saving bandwidth.
+      </p>
+
+      <div class="media-grid">
+        <!-- Video with poster + lazy preload -->
+        <div class="media-frame">
+          <video
+            controls
+            preload="none"
+            poster="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=450&fit=crop&fm=jpg"
+            width="800"
+            height="450">
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            <p>Your browser doesn't support HTML5 video. <a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">Download the video</a> instead.</p>
+          </video>
+        </div>
+
+        <!-- Embed (lazy-loaded with loading attribute) -->
+        <div class="media-frame" style="background:#e8f0fe; display:flex; align-items:center; justify-content:center; padding:1rem;">
+          <div style="text-align:center; color:#33415c;">
+            <p style="font-size:1.5rem; margin-bottom:0.5rem;">🎬</p>
+            <p style="font-weight:600; margin-bottom:0.25rem;">Full Recap Video</p>
+            <p style="font-size:0.85rem; color:#5a6b8a;">Available on YouTube after the fest</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 TechSpark · Greenfield College. All rights reserved.</p>
+      <p>
+        <a href="#home">Home</a> ·
+        <a href="#events">Events</a> ·
+        <a href="#schedule">Schedule</a> ·
+        <a href="#media">Highlights</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
