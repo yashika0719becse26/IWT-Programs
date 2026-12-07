@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cafe - Simple Food Menu (Flexbox)</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* 1. direction: column -> header, nav, main, footer stack vertically */
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      background: #fff8e1;
+      color: #3e2723;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* 2. direction: row + align-items + margin-left:auto */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to right, #4e342e, #8d6e63);   /* gradient: dark to light brown */
+      color: white;
+      padding: 16px 4%;
+    }
+    header h1 { font-size: 1.8rem; }
+    .badge { margin-left: auto; background: #ffb300; color: #3e2723; padding: 6px 14px; border-radius: 16px; font-weight: bold; }
+
+    /* 3. justify-content: space-around */
+    nav { display: flex; justify-content: space-around; background: linear-gradient(to right, #ff8f00, #ffca28, #ff8f00); padding: 10px; }
+    nav a { color: #3e2723; font-weight: bold; text-decoration: none; }
+
+    /* 4. flex: 1 -> main takes all leftover height */
+    main { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 16px 4%; }
+    h2 { margin-bottom: 8px; border-bottom: 3px solid #ffb300; }
+
+    /* 5. flex-wrap + flex: 1 1 150px -> cards move to next line on small screens */
+    .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+    .card {
+      flex: 1 1 150px;
+      background: white;
+      border: 2px solid #ffcc80;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .card .emoji { font-size: 2.5rem; }
+    .price { color: #bf360c; font-weight: bold; }
+
+    /* 6. menu boxes: wrap + equal width, rows use space-between */
+    .menu { flex: 1; display: flex; flex-direction: column; }
+    .boxes { flex: 1; display: flex; flex-wrap: wrap; gap: 12px; }
+    .box { flex: 1 1 200px; display: flex; flex-direction: column; background: white; border: 1px solid #d7ccc8; border-radius: 8px; padding: 12px; }
+    .box ul { flex: 1; list-style: none; display: flex; flex-direction: column; justify-content: space-around; }
+    .box li { display: flex; justify-content: space-between; }
+
+    footer { background: linear-gradient(to right, #8d6e63, #4e342e); color: white; text-align: center; padding: 12px; }
+
+    /* Responsive: smaller screens */
+    @media (max-width: 600px) {
+      header { flex-direction: column; text-align: center; }
+      .badge { margin-left: 0; }
+    }
+
+    /* Print on one A4 page */
+    @page { size: A4; margin: 8mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { min-height: 245mm; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <span style="font-size: 2.5rem;">&#9749;</span>
+    <h1>Campus Cafe</h1>
+    <div class="badge">9 AM - 9 PM</div>
+  </header>
+
+  <nav>
+    <a href="#picks">Popular</a>
+    <a href="#menu">Menu</a>
+    <a href="#footer">Contact</a>
+  </nav>
+
+  <main>
+
+    <section id="picks">
+      <h2>Popular Items</h2>
+      <div class="cards">
+        <div class="card"><div class="emoji">&#127828;</div><h3>Veg Burger</h3><p class="price">&#8377;99</p></div>
+        <div class="card"><div class="emoji">&#127829;</div><h3>Pizza</h3><p class="price">&#8377;149</p></div>
+        <div class="card"><div class="emoji">&#127837;</div><h3>Pasta</h3><p class="price">&#8377;129</p></div>
+        <div class="card"><div class="emoji">&#127835;</div><h3>Chole Bhature</h3><p class="price">&#8377;110</p></div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2>Full Menu</h2>
+      <div class="boxes">
+        <div class="box">
+          <h3>Starters</h3>
+          <ul>
+            <li><span>Spring Rolls</span><span class="price">&#8377;80</span></li>
+            <li><span>Paneer Tikka</span><span class="price">&#8377;120</span></li>
+            <li><span>French Fries</span><span class="price">&#8377;70</span></li>
+            <li><span>Garlic Bread</span><span class="price">&#8377;90</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Desserts</h3>
+          <ul>
+            <li><span>Brownie</span><span class="price">&#8377;80</span></li>
+            <li><span>Ice Cream</span><span class="price">&#8377;90</span></li>
+            <li><span>Gulab Jamun</span><span class="price">&#8377;50</span></li>
+            <li><span>Cheesecake</span><span class="price">&#8377;110</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Beverages</h3>
+          <ul>
+            <li><span>Masala Chai</span><span class="price">&#8377;20</span></li>
+            <li><span>Cold Coffee</span><span class="price">&#8377;70</span></li>
+            <li><span>Lime Soda</span><span class="price">&#8377;40</span></li>
+            <li><span>Mango Shake</span><span class="price">&#8377;80</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    Order: 98765 43210 | Near Main Library, Campus | &copy; Campus Cafe
+  </footer>
+
+</body>
+</html>
