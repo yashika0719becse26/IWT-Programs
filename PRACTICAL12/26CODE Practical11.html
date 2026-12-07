@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Cards - CSS Box Model</title>
+  <style>
+    /* box-sizing: width and height will INCLUDE padding and border */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      background-color: #e8eaf6;      /* background */
+      margin: 0;
+    }
+    header {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 20px;                  /* padding: space inside */
+    }
+    .page {
+      width: 90%;                     /* width */
+      margin: 20px auto;              /* margin: space outside (auto = center) */
+    }
+    h3 {
+      margin-top: 0;
+    }
+    h2 {
+      color: #1a237e;
+      border-bottom: 3px solid orange;   /* border */
+    }
+    /* ---------- Cards ---------- */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .card {
+      width: 48%;                     /* width */
+      height: 200px;                  /* height */
+      margin: 1%;                     /* margin */
+      padding: 15px;                  /* padding */
+      background-color: white;        /* background */
+      border: 3px solid blue;         /* border */
+    }
+    .card1 { border-color: #1a237e; background-color: #e8eaf6; }
+    .card2 { border-color: green;   background-color: #e8f5e9; }
+    .card3 { border-color: orange;  background-color: #fff3e0; }
+    .card4 { border-color: purple;  background-color: #f3e5f5; }
+    .price {
+      font-weight: bold;
+      color: #c62828;
+    }
+    .btn {
+      display: inline-block;
+      width: 100px;
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 6px;
+      border: 2px solid #1a237e;
+    }
+    /* ---------- Box model section ---------- */
+    .box-row {
+      display: flex;
+    }
+    .info {
+      width: 48%;
+      margin: 1%;
+      padding: 15px;
+      background-color: white;
+      border: 3px solid #1a237e;
+    }
+    .demo {
+      width: 200px;
+      padding: 15px;
+      border: 5px solid red;
+      background-color: #ffe0b2;
+      margin-bottom: 10px;
+    }
+    .content-box { box-sizing: content-box; }   /* total = 200 + 30 + 10 = 240px */
+    .border-box  { box-sizing: border-box; }    /* total = 200px */
+    footer {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+    /* ---------- Print on one A4 page ---------- */
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-size: 14px; }
+      header { padding: 14px; }
+      .page { margin: 10px auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Services</h1>
+    <p>CSS Box Model: margin, padding, border, background, width, height</p>
+  </header>
+  <div class="page">
+    <h2>Our Services</h2>
+    <div class="cards">
+      <div class="card card1">
+        <h3>Web Design Help</h3>
+        <p>Simple HTML and CSS pages for college projects.</p>
+        <p class="price">Rs. 299</p>
+        <span class="btn">Book Now</span>
+      </div>
+      <div class="card card2">
+        <h3>C Programming Tutor</h3>
+        <p>Learn loops, arrays and functions with practice.</p>
+        <p class="price">Rs. 199</p>
+        <span class="btn">Book Now</span>
+      </div>
+      <div class="card card3">
+        <h3>Resume Making</h3>
+        <p>A neat one page resume for internships.</p>
+        <p class="price">Rs. 149</p>
+        <span class="btn">Book Now</span>
+      </div>
+      <div class="card card4">
+        <h3>PPT Design</h3>
+        <p>Good looking slides for seminars and fests.</p>
+        <p class="price">Rs. 249</p>
+        <span class="btn">Book Now</span>
+      </div>
+    </div>
+    <h2>Box Model</h2>
+    <div class="box-row">
+      <div class="info">
+        <h3>Parts of a box</h3>
+        <p><b>Content:</b> the text inside.</p>
+        <p><b>Padding:</b> space between content and border.</p>
+        <p><b>Border:</b> the line around the box.</p>
+        <p><b>Margin:</b> space outside the border.</p>
+      </div>
+      <div class="info">
+        <h3>box-sizing</h3>
+        <div class="demo content-box">content-box: real width = 240px</div>
+        <div class="demo border-box">border-box: real width = 200px</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>Made by a B.Tech CSE student | CSS Box Model Practical</p>
+  </footer>
+</body>
+</html>
