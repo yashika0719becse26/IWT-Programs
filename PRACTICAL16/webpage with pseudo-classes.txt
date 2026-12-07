@@ -1,0 +1,2 @@
+Experiment No. 16.
+Aim: Develop any webpage with pseudo-classes and pseudo- elements. Use pseudo-elements abefore and tafter to insert decorative or functional content without modifying HTML.
